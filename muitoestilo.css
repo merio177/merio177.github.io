@@ -236,6 +236,64 @@ header {
     transition-delay: 0s, 0.2s;
 }
 
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 5rem;
+}
+
+.portfolio-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.portfolio-thumbnail {
+    position: relative;
+    width: 270px;
+    height: 270px;
+    overflow: hidden;
+    transition: 0.4s ease-in-out;
+}
+
+.portfolio-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5%;
+    display: block;
+    transition: 0.4s ease-in-out;
+}
+
+.thumbnail-text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-70%, -55%);
+    opacity: 0;
+    color: white;
+    font-size: 30px;
+    font-weight: 500;
+    text-align: center;
+    z-index: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    /* opacity: 0; */
+    /* transition: .5s ease; */
+}
+
+.portfolio-thumbnail:hover {
+    scale: 1.1;
+}
+
+.portfolio-thumbnail:hover img {
+    opacity: .5;
+}
+
+.portfolio-thumbnail:hover .thumbnail-text-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
 
 /* About */
 .about-content {
@@ -370,9 +428,11 @@ header {
         padding: 10px 10px;
         height: 110px;
     }
+
     section {
         padding: 50px 4%;
     }
+
     .header-icon {
         width: 65px;
     }
@@ -396,18 +456,23 @@ header {
     .navbar {
         display: none;
     }
+
     header {
         padding: 30px 30px;
     }
+
     .portfolio-description {
         font-size: 0.7rem;
     }
+
     .about-text {
         font-size: 0.8rem;
     }
+
     .about-text-sub {
         font-size: 0.7rem;
     }
+
     .about-img {
         width: 140px;
     }
@@ -417,12 +482,15 @@ header {
     h1 {
         font-size: 30px;
     }
+
     header {
         height: 85px;
     }
+
     .container {
         padding-top: 23%;
     }
+
     .portfolio-description {
         width: 65%;
     }
