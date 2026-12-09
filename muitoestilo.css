@@ -14,7 +14,7 @@ body {
     background-color: black;
     color: white;
     min-height: 100vh;
-    padding-bottom: 10%;
+    padding-bottom: 5%;
 }
 
 a {
@@ -31,23 +31,6 @@ h1 {
     text-align: center;
 }
 
-.dots {
-    display: inline;
-}
-
-
-/* HTML: <div class="loader"></div> */
-.loader {
-  width: 60px;
-  aspect-ratio: 4;
-  background: radial-gradient(circle closest-side,#000 90%,#0000) 0/calc(100%/3) 100% space;
-  clip-path: inset(0 100% 0 0);
-  animation: l1 1s steps(4) infinite;
-}
-@keyframes l1 {to{clip-path: inset(0 -34% 0 0)}}
-
-
-
 iframe {
     max-width: 800px;
     max-height: 450px;
@@ -56,10 +39,22 @@ iframe {
     margin: auto;
     width: 50vw;
     height: 28vw;
-    /* width: 560px; */
-    /* height: 450px; */
 }
 
+/* Shader BG */
+.shader-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.shader-bg canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
 
 /* Header */
 header {
@@ -69,6 +64,7 @@ header {
     width: 100%;
     z-index: 100;
     background-color: black;
+    transition: 0.4s all linear;
 }
 
 .header-active {
@@ -99,8 +95,37 @@ header {
     align-items: center;
     text-align: center;
     column-gap: 5rem;
-    height: 100px;
-    padding-right: 5rem;
+    height: 70px;
+    padding-right: 2rem;
+}
+
+.nav-back {
+    display: flex;
+    align-items: center;
+    text-align: right;
+    height: 70px;
+    padding-right: 2rem;
+}
+
+.back-text {
+    font-size: 1.3rem;
+    transition: 0.2s all linear;
+}
+
+.back-arrow {
+    scale: 1.5;
+    transition: 0.2s all linear;
+}
+
+.nav-back:hover .back-arrow {
+    scale: 2.3;
+    padding-right: 0.2rem;
+    transition: 0.2s all linear;
+}
+
+.nav-back:hover .back-text {
+    font-size: 1.2rem;
+    transition: 0.2s all linear;
 }
 
 .header-icon {
@@ -166,10 +191,16 @@ header {
 
 .menu-link {
     font-size: 1.2rem;
+    font-weight: 300;
     padding: 4px 8px;
     border-radius: 0.2rem;
     color: white;
 }
+
+/* .menu-link:hover {
+    font-size: 1.3rem;
+    transition: 0.3s all linear;
+} */
 
 .open-menu {
     right: 0;
@@ -182,12 +213,12 @@ header {
     display: flex;
     align-items: center;
     flex-direction: column;
-    padding-top: 1%;
+    padding-top: 5%;
     /* padding-bottom: 2%; */
-    /* position: fixed; */
-    bottom: 0;
+    /* position: absolute; */
+    /* bottom: 1; */
     width: 100%;
-    background: rgba(0, 0, 0, 0.6);
+    /* background: rgba(0, 0, 0, 0.0); */
     z-index: 100;
     font-size: 11px;
 }
@@ -204,7 +235,7 @@ header {
     /*percentage or fixed px width? Will the percentage look weird in larger screens?*/
     margin: auto;
     padding-top: 12%;
-    padding-bottom: 14%;
+    padding-bottom: 5%;
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -241,8 +272,8 @@ header {
     font-size: 0.85rem;
     margin: auto;
     width: 50%;
-    height: 0;
-    opacity: 0;
+    /* height: 0; */
+    opacity: 1;
     transition-property: height, opacity;
     transition-duration: 0.5s, 0.3s;
     transition-delay: 0.2s, 0s;
@@ -259,8 +290,9 @@ header {
 
 .portfolio-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 5rem;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 3rem;
+    justify-content: center;
 }
 
 .portfolio-link {
@@ -271,8 +303,8 @@ header {
 
 .portfolio-thumbnail {
     position: relative;
-    width: 270px;
-    height: 270px;
+    width: 200px;
+    height: 200px;
     overflow: hidden;
     transition: 0.4s ease-in-out;
 }
@@ -293,7 +325,7 @@ header {
     transform: translate(-70%, -55%);
     opacity: 0;
     color: white;
-    font-size: 30px;
+    font-size: 23px;
     font-weight: 500;
     text-align: center;
     z-index: 1;
@@ -337,123 +369,38 @@ header {
 
 .about-text {
     font-weight: 300;
+    font-size: 14px;
 }
 
-.cv-link {
-    font-size: 30px;
-    border: 3px solid white;
-    padding: 8px 15px 8px 15px;
-    transition: 0.4s ease-in-out;
-}
-
-.cv-link:hover {
-    color: black;
-    scale: 1.05;
-    background-color: white;
-}
-
-.cv-separator {
+.separator-line {
     width: 20%;
     margin-top: 3rem;
     margin-bottom: 3rem;
 }
 
-.cv-content {
-    max-width: 1000px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    align-items: auto;
-}
-
-.cv-col {
-    line-height: 1.5rem;
-}
-
-.cv-text-bold {
-    font-weight: 700;
-}
-
-.cv-text {
-    font-size: 0.9rem;
-    font-weight: 300;
-    margin-left: 3rem;
-}
-
-
-/* Contact form*/
-.contact-heading {
-    font-size: 50px;
-}
-
-.contact-form {
-    max-width: 600px;
-    margin: auto;
+/* Home arrow */
+.home-arrow {
     width: 100%;
-    display: grid;
-    row-gap: 1rem;
+    text-align: center;
+    font-size: 50px;
+    text-shadow: 0px 1px 15px white;
+    text-shadow: 0px -1px 15px white;
+    animation: glow 3s infinite;
+    animation-timing-function: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+    transition: 1s all linear;
 }
 
-.contact-form input,
-.contact-form textarea {
-    border: none;
-    outline: none;
-    font-size: 0.9rem;
-    padding: 15px;
-    color: black;
-    background: white;
-    border-radius: 0.4rem;
+.home-arrow-active {
+    opacity: 0%;
+    animation: none;
+    transition: 1s all linear;
 }
 
-.contact-form .send-btn {
-    width: 120px;
-    font-size: 1rem;
-    letter-spacing: 1px;
-    font-weight: 500;
-    text-transform: uppercase;
-    padding: 12px;
-    background: white;
-    cursor: pointer;
-    transition: 0.3s all ease;
+@keyframes glow {
+    0% {opacity: 30%; scale: 85%;}
+    50% {opacity: 100%; scale: 100%;}
+    100% {opacity: 30%; scale: 85%;}
 }
-
-.contact-form .send-btn:hover {
-    background: grey;
-    transition: 0.3s all ease;
-}
-
-#empty-error {
-    visibility: hidden;
-    transition: 0.5s all linear;
-}
-
-#contact-success {
-    visibility: hidden;
-    transition: 0.5s all linear;
-}
-
-/* Play buttons */
-/* Not being used at the moment */
-/* .play-btn {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 10;
-    cursor: pointer;
-    background-color: transparent;
-    border: none;
-    font-size: 10rem;
-    color: white;
-    opacity: 20%;
-    transition: 0.9s all ease;
-}
-
-.play-btn:hover {
-    opacity: 70%;
-    transition: 0.6s all ease;
-} */
-
 
 
 /* Make it responsive */
@@ -491,16 +438,27 @@ header {
 }
 
 @media (max-width:700px) {
+
+    /* colapse navigation menu into clickable side-menu */
     .navbar {
         display: none;
     }
 
     .menu-icon {
         display: flex;
-    } 
+    }
 
-    header {
-        padding: 30px 30px;
+    /* remove "back" and leave only the arrow */
+    .back-text {
+        display: none;
+    }
+
+    .back-arrow {
+        font-size: 2rem;
+    }
+
+    .nav-back {
+        padding-right: 1rem;
     }
 
     .portfolio-grid {
@@ -511,7 +469,6 @@ header {
         width: 300px;
         height: 300px;
     }
-
 
     .portfolio-description {
         font-size: 0.7rem;

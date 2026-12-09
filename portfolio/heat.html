@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>merio</title>
-    <link rel="icon" href="pics/zosma-icon.png">
+    <link rel="icon" href="/zosma-icon.png">
     <!-- CSS link -->
-    <link rel="stylesheet" href="muitoestilo.css">
+    <link rel="stylesheet" href="/muitoestilo.css">
     <!-- Box Icons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
@@ -17,24 +17,21 @@
     <header>
         <div class="nav">
 
-            <a href="#" class="logo">merio</a>
+            <a href="/" class="logo">merio</a>
 
-            <ul class="side-menu">
-                <li><a href="#" class="menu-link">Portfolio</a></li>
-                <li><a href="cv.html" class="menu-link">About/CV</a></li>
-                <!-- <li><a href="about.html" class="menu-link">About</a></li> -->
-                <li><a href="contact.html" class="menu-link">Contact</a></li>
-            </ul>
-
-            <div class="menu-icon">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+            <div class="nav-back">
+                <a href="/#portfolio" class="menu-link">
+                    <i class='bx bx-chevron-left back-arrow'></i>
+                    <span class="back-text">back</span>
+                </a>
             </div>
-        </div>
 
+        </div>
     </header>
 
+    <div class="shader-bg">
+        <canvas class="glslCanvas" data-fragment-url="/shader.frag"> </canvas>
+    </div>
 
     <section class="container" id="heat">
         <h1>Heat</h1>
@@ -46,22 +43,15 @@
             allowfullscreen>
         </iframe>
 
-        <br>
-
-        <div class="description-arrow">
-            <i class='bx bx-chevron-down'></i>
-        </div>
-
-        <br>
+        <br><br>
 
         <div class="portfolio-description">
-            <p>
-                This was an exploration of beat frequencies and the musical potential of basic operations with
-                simple wave shapes. It’s fun to think about sound mathematically, as nothing more than a function
-                over time. In fact, in the digital domain, that’s all it is, really, and it’s always surprising how
-                much we can get just from moving those numbers around. The results are often very mechanical, but
-                interesting nonetheless.
-            </p>
+            <p>2021 | 3'55" | Fixed Media | Digital Synthesis, Audio Modulation</p>
+            <br>
+            <p>An experiment in different modulation techniques using elementary waveforms and basic operations. <i>Heat</i> explores the intricate and volatile sonic textures that can emerge from small tweaks to these simple building blocks and how they can be pushed to their breaking point.</p>
+            <br>
+            <p>Fully synthesised and arranged in Max/MSP.</p>
+            <br>
         </div>
     </section>
 
@@ -80,7 +70,7 @@
     </footer>
 
     <!-- JS link -->
-    <script src="sketch.js"></script>
+    <script type="module" src="/sketch.js"></script>
 
 </body>
 

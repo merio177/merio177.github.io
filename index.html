@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>merio</title>
-    <link rel="icon" href="pics/zosma-icon.png">
+    <link rel="icon" href="/zosma-icon.png">
     <!-- CSS link -->
     <link rel="stylesheet" href="muitoestilo.css">
     <!-- Box Icons -->
@@ -20,15 +20,13 @@
             <a href="#" class="logo">merio</a>
 
             <ul class="navbar">
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio" class="menu-link">Works</a></li>
+                <li><a href="#about" class="menu-link">About</a></li>
             </ul>
 
             <ul class="side-menu">
                 <li><a href="#portfolio" class="menu-link">Portfolio</a></li>
                 <li><a href="#about" class="menu-link">About</a></li>
-                <!-- <li><a href="about.html" class="menu-link">About</a></li> -->
-                <!-- <li><a href="contact.html" class="menu-link">Contact</a></li> -->
             </ul>
 
             <div class="menu-icon">
@@ -41,59 +39,63 @@
     </header>
 
 
-    <section class="container" id="augo">
-        <br><br><br><br>
-        <h1>The site is being reworked</h1>
-        <br><br><br><br>
-        <h1>In the meantime, you can scroll down for some of my selected works</h1>
-    </section>
+    <div class="shader-bg">
+        <canvas class="glslCanvas" data-fragment-url="/shader.frag"> </canvas>
+    </div>
 
+    <br><br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br><br><br><br>
+
+    <div class="home-arrow"><i class='bx bx-chevron-down back-arrow'></i></div>
 
     <section class="container" id="portfolio">
-        <h1>Portfolio</h1>
+        <h1>Works</h1>
         <br><br><br>
 
         <div class="portfolio-grid">
 
-            <a href="portfolio-augo.html" class="portfolio-thumbnail">
+            <a href="portfolio/augo.html" class="portfolio-thumbnail">
                 <img src="pics/augo.png" alt="augo_mergina">
                 <div class="thumbnail-text-overlay">Augo Mergina</div>
             </a>
 
-            <a href="portfolio-starsaw.html" class="portfolio-thumbnail">
+            <a href="portfolio/starsaw.html" class="portfolio-thumbnail">
                 <img src="pics/starsaw.png" alt="heat">
                 <div class="thumbnail-text-overlay">Starsaw</div>
             </a>
 
-            <a href="portfolio-fora.html" class="portfolio-thumbnail">
+            <a href="portfolio/fora.html" class="portfolio-thumbnail">
                 <img src="pics/fora.png" alt="fora">
                 <div class="thumbnail-text-overlay">FORA</div>
             </a>
 
-            <a href="portfolio-heat.html" class="portfolio-thumbnail">
+            <a href="portfolio/heat.html" class="portfolio-thumbnail">
                 <img src="pics/heat.png" alt="augo_mergina">
                 <div class="thumbnail-text-overlay">Heat</div>
             </a>
 
-            <a href="portfolio-zosma.html" class="portfolio-thumbnail">
+            <a href="portfolio/zosma.html" class="portfolio-thumbnail">
                 <img src="pics/zosma.png" alt="augo_mergina">
                 <div class="thumbnail-text-overlay">Zosma</div>
             </a>
 
-            <a href="portfolio-sasha.html" class="portfolio-thumbnail">
+            <a href="portfolio/sasha.html" class="portfolio-thumbnail">
                 <img src="pics/sasha.png" alt="augo_mergina">
                 <div class="thumbnail-text-overlay">Саша</div>
+            </a>
+
+            <a href="portfolio/turnup.html" class="portfolio-thumbnail">
+                <img src="pics/turnup.png" alt="can_you_turn_it_up">
+                <div class="thumbnail-text-overlay">Can You Turn It Up?</div>
             </a>
 
         </div>
 
     </section>
 
+        <section class="container" id="about">
 
-
-
-     <section class="container" id="about">
-        
         <h1>About</h1>
         <br><br><br>
 
@@ -102,21 +104,23 @@
             <div class="about-img-container">
                 <img src="pics/merio-2.png" alt="" class="about-img">
             </div>
-        
+
             <div class="about-text">
                 <br><br>
-                <strong>Multimedia artist, sound designer and researcher in computational music analysis.</strong>
+                <p>merio is a multimedia artist, sound designer, and researcher based in Porto. His work centres around
+                    transforming samples and field recordings, blending organic and synthetic sound, and building custom
+                    systems for live performance and generative composition. He holds a bachelor's degree in Multimedia
+                    Arts, a master's degree in Sound Design and Interactive Music, and is currently pursuing a PhD in
+                    Digital Media focused on music technology.</p>
             </div>
 
         </div>
 
-        <hr class="cv-separator">
+        <!-- <hr class="separator-line"> -->
 
         <!-- <a href="https://www.cienciavitae.pt//pt/061E-DBEA-45B1" target="_blank" class="cv-link">CV</a> -->
 
     </section>
-
-
 
     <footer>
         <section class="footer">
@@ -132,7 +136,7 @@
     </footer>
 
     <!-- JS link -->
-    <script src="sketch.js"></script>
+    <script type="module" src="sketch.js"></script>
 
 </body>
 

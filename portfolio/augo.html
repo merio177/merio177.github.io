@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>merio</title>
-    <link rel="icon" href="pics/zosma-icon.png">
+    <link rel="icon" href="/zosma-icon.png">
     <!-- CSS link -->
-    <link rel="stylesheet" href="muitoestilo.css">
+    <link rel="stylesheet" href="/muitoestilo.css">
     <!-- Box Icons -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
@@ -17,23 +17,21 @@
     <header>
         <div class="nav">
 
-            <a href="#" class="logo">merio</a>
+            <a href="/" class="logo">merio</a>
 
-            <ul class="side-menu">
-                <li><a href="#" class="menu-link">Portfolio</a></li>
-                <li><a href="cv.html" class="menu-link">About/CV</a></li>
-                <!-- <li><a href="about.html" class="menu-link">About</a></li> -->
-                <li><a href="contact.html" class="menu-link">Contact</a></li>
-            </ul>
-
-            <div class="menu-icon">
-                <div class="line1"></div>
-                <div class="line2"></div>
-                <div class="line3"></div>
+            <div class="nav-back">
+                <a href="/#portfolio" class="menu-link">
+                    <i class='bx bx-chevron-left back-arrow'></i>
+                    <span class="back-text">back</span>
+                </a>
             </div>
-        </div>
 
+        </div>
     </header>
+
+    <div class="shader-bg">
+        <canvas class="glslCanvas" data-fragment-url="/shader.frag"> </canvas>
+    </div>
 
 
     <section class="container" id="augo">
@@ -45,23 +43,16 @@
             allow="autoplay; fullscreen; picture-in-picture" allowfullscreen>
         </iframe>
 
-
-        <br>
-
-        <div class="description-arrow">
-            <i class='bx bx-chevron-down'></i>
-        </div>
-
-        <br>
+        <br><br>
 
         <div class="portfolio-description">
+            <p>2024 | 3'36" | Fixed Media | Sampling, Digital Synthesis </p>
+            <br>
             <p>
-                This was a group project, developed in partnership with Ada Wagner and Jana Hartmann. As part of a
-                transdisciplinary international summer school, we were given a traditional Lithuanian
-                choir song to work with. Our project takes a critical look at the gender dynamics in the song and
-                the ambiguity in the symbolism of the rue flower. With the sound composition, I aimed to represent
-                its duality of meaning and push it to more dramatic limits.
+                <i>Augo Mergina</i> was born from the deconstruction and transformation of the Lithuanian folk song Augo Bernelis. The project developed from a critical review of the song's lyrics and the gender dynamics within it. It also draws on the ambiguous symbolism of the rue, Lithuania's national flower. The audio composition explores this ambiguity by manipulating samples of a recording of the original song and weaving them into digital synthesis layers.
             </p>
+            <br>
+            <p>Audio processed in Max/MSP and arranged in Ableton Live. Visuals by Ada Wagner and Jana Hartmann. </p>
         </div>
     </section>
 
@@ -79,7 +70,7 @@
     </footer>
 
     <!-- JS link -->
-    <script src="sketch.js"></script>
+    <script type="module" src="/sketch.js"></script>
 
 </body>
 
